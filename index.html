@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catalyst Systems delivers AI systems integration, technology deployment, and project operations support for real-world infrastructure work." />
+  <title>Catalyst Systems | Technology Systems. Field Deployment. Project Operations.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0a0a;
+      --dark:     #111318;
+      --card:     #16191f;
+      --border:   #252932;
+      --accent:   #2f7cf6;
+      --accent2:  #1a56cc;
+      --text:     #e8eaf0;
+      --muted:    #8b92a5;
+      --white:    #ffffff;
+      --radius:   8px;
+      --max:      1140px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 7px 16px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.82rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 100px 24px 90px;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(47,124,246,0.12) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(47,124,246,0.1);
+      border: 1px solid rgba(47,124,246,0.25);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    #hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      max-width: 780px;
+      margin: 0 auto 24px;
+    }
+    #hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 44px;
+    }
+    .btn-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-support-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 80px 24px; border-bottom: 1px solid var(--border); }
+    .section-inner { max-width: var(--max); margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+    .section-body {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.75;
+    }
+
+    /* ── CAPABILITY GRID ── */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 44px;
+    }
+    .cap-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .cap-card:hover { border-color: rgba(47,124,246,0.4); }
+    .cap-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(47,124,246,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+    .cap-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .cap-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── TWO-COL LAYOUT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ── EXCELLAUREATE ── */
+    #excellaureate { background: var(--dark); }
+    .ex-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f6a62f;
+      background: rgba(246,166,47,0.1);
+      border: 1px solid rgba(246,166,47,0.25);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .ex-list {
+      list-style: none;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    @media (max-width: 560px) { .ex-list { grid-template-columns: 1fr; } }
+    .ex-list li {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .ex-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #f6a62f;
+      font-size: 0.75rem;
+      top: 2px;
+    }
+
+    /* ── AI SYSTEMS ── */
+    .ai-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 36px;
+    }
+    .ai-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .ai-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .ai-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(47,124,246,0.3);
+      transition: border-color 0.2s;
+    }
+    .ai-link:hover { border-color: var(--accent); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--dark); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s;
+    }
+    .contact-card:hover { border-color: rgba(47,124,246,0.4); }
+    .contact-card .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .contact-card a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      transition: color 0.2s;
+    }
+    .contact-card a:hover { color: var(--accent); }
+    .contact-card .desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CTA STRIP ── */
+    #cta {
+      padding: 80px 24px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(47,124,246,0.1) 0%, transparent 70%);
+    }
+    #cta h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    #cta p { font-size: 1rem; color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">CATALYST<span>.</span>SYSTEMS</a>
+      <ul class="nav-links">
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#excellaureate">Excellaureate</a></li>
+        <li><a href="#ai">AI Systems</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="mailto:deployments@catalyst-systems.tech?subject=Work%20Order%20Inquiry%20%2F%20Deployment%20Support%20Request">Send Work Order Inquiry</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Catalyst Systems</div>
+    <h1>Technology Systems.<br /><span>Field Deployment.</span><br />Project Operations.</h1>
+    <p class="hero-sub">
+      Catalyst Systems delivers AI systems integration, technology deployment,
+      and project operations support for real-world infrastructure work.
+    </p>
+    <div class="btn-stack">
+      <a class="btn-primary" href="mailto:deployments@catalyst-systems.tech?subject=Work%20Order%20Inquiry%20%2F%20Deployment%20Support%20Request">Send Work Order Inquiry</a>
+      <a class="btn-secondary" href="mailto:deployments@catalyst-systems.tech?subject=Field%20Support%20Request">Request Field Support</a>
+    </div>
+    <p class="btn-support-text">
+      For work orders, deployment support, cabling, AP installation, SD-WAN support,<br />
+      MDF/IDF remediation, project documentation, and vendor coordination.
+    </p>
+  </section>
+
+  <!-- ABOUT CATALYST -->
+  <section id="about">
+    <div class="section-inner two-col">
+      <div>
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="section-title">Built for Infrastructure Realities</h2>
+        <p class="section-body">
+          Catalyst Systems is a systems integration and project operations firm focused on
+          real-world technology deployment. We support clients who need reliable execution
+          on the ground - not just on paper. From AI workflow integration to multi-site
+          network rollouts, we operate where the work actually happens.
+        </p>
+        <p class="section-body" style="margin-top:16px;">
+          Our operating structure connects AI systems support, field deployment teams,
+          documentation services, and vendor coordination under a single point of contact.
+        </p>
+      </div>
+      <div>
+        <p class="section-eyebrow">Operating Approach</p>
+        <h2 class="section-title">Single Point of Contact. Full Scope of Execution.</h2>
+        <p class="section-body">
+          We take scope from work order to closeout. Our teams handle site readiness
+          verification, installation, certification, remediation, and documentation - so project managers and general contractors don't have to manage gaps between
+          vendors.
+        </p>
+        <p class="section-body" style="margin-top:16px;">
+          Reach us directly at
+          <a href="mailto:info@catalyst-systems.tech" style="color:var(--accent); text-decoration:none;">info@catalyst-systems.tech</a>
+          or send a work order inquiry to
+          <a href="mailto:deployments@catalyst-systems.tech" style="color:var(--accent); text-decoration:none;">deployments@catalyst-systems.tech</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="section-inner">
+      <p class="section-eyebrow">Deployment &amp; Integration Capabilities</p>
+      <h2 class="section-title">What We Execute</h2>
+      <p class="section-body">
+        End-to-end field deployment and technology integration - from structured cabling
+        and network buildouts to AI systems and project closeout documentation.
+      </p>
+      <div class="cap-grid">
+
+        <div class="cap-card">
+          <div class="cap-icon">🔌</div>
+          <h3>Network Deployment</h3>
+          <p>Full network infrastructure deployment including structured cabling, switching, and connectivity buildouts.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🗂️</div>
+          <h3>Structured Cabling</h3>
+          <p>Cat5e/Cat6/Cat6A installation, termination, labeling, and cable certification support.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">📡</div>
+          <h3>Access Point Installation</h3>
+          <p>Wireless AP mounting, cabling, and commissioning for enterprise and hospitality environments.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🔄</div>
+          <h3>SD-WAN Cutover Support</h3>
+          <p>Coordinated SD-WAN transitions with on-site and remote engineer support through go-live.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🏗️</div>
+          <h3>MDF/IDF Remediation</h3>
+          <p>Main and intermediate distribution frame cleanup, organization, and infrastructure standardization.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">✅</div>
+          <h3>Cable Certification</h3>
+          <p>Fluke and third-party cable certification testing, reporting, and documentation for project closeout.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🏨</div>
+          <h3>Hospitality Technology Integration</h3>
+          <p>HSIA, IPTV, door lock, and property management system integration for hotel and hospitality clients.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🧑‍💻</div>
+          <h3>Remote Engineer Coordination</h3>
+          <p>Smart hands coordination and remote-to-field engineer pairing for multi-site or dispersed deployments.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">📋</div>
+          <h3>Site Readiness Support</h3>
+          <p>Pre-deployment site surveys, readiness verification, and condition documentation before work begins.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">📝</div>
+          <h3>Work Order Execution</h3>
+          <p>Direct work order intake, field dispatch, and execution support for subcontractors and prime integrators.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">🤝</div>
+          <h3>Vendor Coordination</h3>
+          <p>Multi-vendor scheduling, on-site coordination, and escalation management across complex project scopes.</p>
+        </div>
+
+        <div class="cap-card">
+          <div class="cap-icon">📦</div>
+          <h3>Closeout Reporting</h3>
+          <p>As-built documentation, photo evidence packages, test result compilation, and project closeout packages.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXCELLAUREATE -->
+  <section id="excellaureate">
+    <div class="section-inner">
+      <div class="ex-badge">Field Deployment Arm</div>
+      <p class="section-eyebrow">Excellaureate Deployment Services</p>
+      <h2 class="section-title">Revenue-Ready. Field-Proven.</h2>
+      <div class="two-col" style="margin-top:24px;">
+        <div>
+          <p class="section-body">
+            Excellaureate Deployment Services is the field deployment and technology
+            implementation arm of Catalyst Systems, supporting network integration,
+            structured cabling, access point installation, SD-WAN cutovers, MDF/IDF
+            remediation, and project execution.
+          </p>
+          <p class="section-body" style="margin-top:16px;">
+            Excellaureate operates as the ground-level execution engine - taking
+            scoped work from award to closeout for general contractors, prime integrators,
+            and direct enterprise clients.
+          </p>
+          <p class="section-body" style="margin-top:16px;">
+            Contact Excellaureate directly at
+            <a href="mailto:excellaureate@catalyst-systems.tech" style="color:#f6a62f; text-decoration:none;">excellaureate@catalyst-systems.tech</a>
+          </p>
+          <div style="margin-top:28px;">
+            <a class="btn-primary" href="mailto:deployments@catalyst-systems.tech?subject=Work%20Order%20Inquiry%20%2F%20Deployment%20Support%20Request">Send Work Order Inquiry</a>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.8rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#f6a62f; margin-bottom:12px;">Service Coverage</p>
+          <ul class="ex-list">
+            <li>Network Integration</li>
+            <li>Structured Cabling</li>
+            <li>Access Point Installation</li>
+            <li>SD-WAN Cutover Support</li>
+            <li>MDF/IDF Remediation</li>
+            <li>Cable Certification</li>
+            <li>Hospitality Technology</li>
+            <li>Remote Engineer Coordination</li>
+            <li>Site Readiness Verification</li>
+            <li>Work Order Execution</li>
+            <li>Vendor Coordination</li>
+            <li>Closeout Reporting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SYSTEMS -->
+  <section id="ai">
+    <div class="section-inner">
+      <p class="section-eyebrow">AI Systems Support</p>
+      <h2 class="section-title">AI Integration for Real Operations</h2>
+      <p class="section-body">
+        Catalyst Systems supports organizations integrating AI into operational workflows - from chatbot deployment and automation pipelines to documentation systems and
+        intelligent project support tools. We implement, not just advise.
+      </p>
+      <div class="ai-card">
+        <h3>AI Systems &amp; Automation Inquiries</h3>
+        <p>
+          For AI systems integration, workflow automation, chatbot deployment, and intelligent
+          operations requests, reach out directly to our AI systems team.
+        </p>
+        <a class="ai-link" href="mailto:ai@catalyst-systems.tech">ai@catalyst-systems.tech &rarr;</a>
+      </div>
+      <div class="ai-card" style="margin-top:16px;">
+        <h3>Project Documentation Support</h3>
+        <p>
+          We provide structured documentation support for technology projects - including
+          as-built packages, certification records, site condition reports, and closeout
+          deliverables that meet general contractor and client requirements.
+        </p>
+        <a class="ai-link" href="mailto:info@catalyst-systems.tech">info@catalyst-systems.tech &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-eyebrow">Contact Routing</p>
+      <h2 class="section-title">Get to the Right Team, Fast</h2>
+      <p class="section-body">
+        Use the right alias and your request routes directly to the team that handles it.
+        No tickets. No queues.
+      </p>
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <div class="label">Deployments &amp; Work Orders</div>
+          <a href="mailto:deployments@catalyst-systems.tech?subject=Work%20Order%20Inquiry%20%2F%20Deployment%20Support%20Request">deployments@catalyst-systems.tech</a>
+          <p class="desc">Work orders, field deployment, cabling, AP installs, SD-WAN, MDF/IDF, project coordination.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="label">General Inquiries</div>
+          <a href="mailto:info@catalyst-systems.tech">info@catalyst-systems.tech</a>
+          <p class="desc">General questions, partnership inquiries, and first contact for new clients.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="label">AI Systems &amp; Automation</div>
+          <a href="mailto:ai@catalyst-systems.tech">ai@catalyst-systems.tech</a>
+          <p class="desc">AI integration, automation pipelines, chatbot deployment, and intelligent workflow requests.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="label">Excellaureate Direct</div>
+          <a href="mailto:excellaureate@catalyst-systems.tech">excellaureate@catalyst-systems.tech</a>
+          <p class="desc">For clients who work directly with Excellaureate Deployment Services.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section id="cta">
+    <div class="section-inner">
+      <h2>Ready to Deploy?</h2>
+      <p>
+        Send a work order inquiry or reach out directly. Our team routes your request
+        to the right people the same day.
+      </p>
+      <div class="btn-stack">
+        <a class="btn-primary" href="mailto:deployments@catalyst-systems.tech?subject=Work%20Order%20Inquiry%20%2F%20Deployment%20Support%20Request">Send Work Order Inquiry</a>
+        <a class="btn-secondary" href="mailto:deployments@catalyst-systems.tech?subject=Field%20Support%20Request">Request Field Support</a>
+      </div>
+      <p class="btn-support-text" style="margin-top:12px;">
+        For work orders, deployment support, cabling, AP installation, SD-WAN support,<br />
+        MDF/IDF remediation, project documentation, and vendor coordination.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; 2026 Catalyst Systems &mdash; catalyst-systems.tech &nbsp;|&nbsp;
+      <a href="mailto:info@catalyst-systems.tech">info@catalyst-systems.tech</a>
+    </p>
+  </footer>
+
+</body>
+</html>
